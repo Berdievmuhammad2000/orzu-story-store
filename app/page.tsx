@@ -3,19 +3,20 @@
 import { useState } from "react";
 
 type Lang = "ru" | "tj";
-type OrderStep = "details" | "payment";
+type OrderStep = "details" | "payment" | "city";
 
 const whatsappNumber = "992904044474";
+const dushanbeCityNumber = "904044474";
 const instagramDirect = "https://ig.me/m/orzustory.tj";
 
 const products = [
   {
     name: "JOYNAMAZ BEIGE",
-    color: { ru: "Бежевый", tj: "Бежевӣ" },
+    color: { ru: "Бежевый", tj: "Бежӣ" },
     image: "IMG-20270101-WA5828.jpg",
     description: {
       ru: "Спокойный бежевый оттенок с цветочным дизайном.",
-      tj: "Ҷойнамози зебо бо ранги бежевӣ.",
+      tj: "Ҷойнамози зебо бо ранги бежӣ.",
     },
     hex: "#D8C49D",
   },
@@ -44,8 +45,8 @@ const products = [
     color: { ru: "Сиреневый", tj: "Бунафш" },
     image: "IMG-20270101-WA5912.jpg",
     description: {
-      ru: "Элегантный сиреневый джойнамаз с цветочным орнаментом.",
-      tj: "Ҷойнамози зебои бунафш бо нақши гулдор.",
+      ru: "Элегантный сиреневый джойнамаз.",
+      tj: "Ҷойнамози зебои бунафш.",
     },
     hex: "#A77BB5",
   },
@@ -64,7 +65,7 @@ const products = [
     color: { ru: "Молочный", tj: "Ширранг" },
     image: "IMG-20270101-WA8721.jpg",
     description: {
-      ru: "Мягкий молочный оттенок для элегантного образа.",
+      ru: "Мягкий молочный оттенок.",
       tj: "Ҷойнамози зебо бо ранги ширранг.",
     },
     hex: "#F4EBDD",
@@ -105,7 +106,7 @@ const translations = {
     size: "Размер",
     material: "Материал",
     price: "Цена",
-    уточняется: "Уточняется",
+    pending: "Уточняется",
     order: "ЗАКАЗАТЬ",
     why: "ПОЧЕМУ ORZU STORY",
     care: "Забота в каждой детали",
@@ -140,10 +141,15 @@ const translations = {
     cancel: "ОТМЕНИТЬ",
     paymentTitle: "ВЫБЕРИТЕ СПОСОБ ЗАКАЗА",
     paymentText: "Как вы хотите оформить оплату?",
-    payNow: "ОПЛАТИТЬ СЕЙЧАС",
-    payLater: "ЗАКАЗАТЬ БЕЗ ОПЛАТЫ",
-    payNowInfo: "Мы откроем WhatsApp, чтобы согласовать оплату и отправить вам реквизиты.",
-    payLaterInfo: "Мы отправим заказ без предварительной оплаты. Детали подтвердим в WhatsApp.",
+    payNow: "ОПЛАТИТЬ ЧЕРЕЗ DUSHANBE CITY",
+    payLater: "ЗАКАЗАТЬ БЕЗ ПРЕДОПЛАТЫ",
+    cityTitle: "ОПЛАТА DUSHANBE CITY",
+    cityNumber: "Номер для перевода",
+    copy: "СКОПИРОВАТЬ НОМЕР",
+    copied: "НОМЕР СКОПИРОВАН",
+    cityInfo: "Перед переводом уточните итоговую сумму заказа у продавца. После перевода отправьте подтверждение оплаты в WhatsApp.",
+    paid: "Я ОПЛАТИЛ(А) — ОТПРАВИТЬ ПОДТВЕРЖДЕНИЕ",
+    payLaterInfo: "Ваш заказ будет отправлен продавцу. Оплату и детали доставки согласуем отдельно.",
     sendInfo: "После нажатия откроется WhatsApp. Проверьте сообщение и нажмите «Отправить».",
     color: "Цвет",
     close: "Закрыть",
@@ -158,8 +164,9 @@ const translations = {
     orderComment: "Комментарий",
     confirmation: "Прошу подтвердить заказ.",
     paymentChoice: "Способ оформления",
-    paymentNowMessage: "Хочу оплатить сейчас. Пожалуйста, отправьте реквизиты для оплаты.",
+    paymentNowMessage: "Планирую оплатить через Dushanbe City. Прошу подтвердить итоговую сумму заказа.",
     paymentLaterMessage: "Хочу оформить заказ без предварительной оплаты. Прошу подтвердить заказ и условия оплаты.",
+    paidMessage: "Я произвёл(а) перевод через Dushanbe City. Отправляю подтверждение оплаты.",
   },
   tj: {
     catalog: "МАҲСУЛОТ",
@@ -184,7 +191,7 @@ const translations = {
     size: "Андоза",
     material: "Мавод",
     price: "Нарх",
-    уточняется: "Муайян карда мешавад",
+    pending: "Муайян карда мешавад",
     order: "ФАРМОИШ",
     why: "ЧАРО ORZU STORY",
     care: "Ғамхорӣ дар ҳар ҷузъиёт",
@@ -219,10 +226,15 @@ const translations = {
     cancel: "БЕКОР КАРДАН",
     paymentTitle: "УСУЛИ ФАРМОИШРО ИНТИХОБ КУНЕД",
     paymentText: "Тарзи пардохтро интихоб кунед.",
-    payNow: "ҲОЗИР ПАРДОХТ КАРДАН",
+    payNow: "ПАРДОХТ ТАВАССУТИ DUSHANBE CITY",
     payLater: "БЕ ПЕШАКӢ ФАРМОИШ ДОДАН",
-    payNowInfo: "WhatsApp кушода мешавад, то ки пардохтро мувофиқа карда, маълумоти пардохтро фиристем.",
-    payLaterInfo: "Фармоишро бе пардохти пешакӣ мефиристем. Тафсилотро тавассути WhatsApp тасдиқ мекунем.",
+    cityTitle: "ПАРДОХТИ DUSHANBE CITY",
+    cityNumber: "Рақам барои интиқол",
+    copy: "НУСХАБАРДОРИИ РАҚАМ",
+    copied: "РАҚАМ НУСХАБАРДОРӢ ШУД",
+    cityInfo: "Пеш аз интиқол маблағи ниҳоии фармоишро аз фурӯшанда аниқ кунед. Пас аз пардохт тасдиқро тавассути WhatsApp фиристед.",
+    paid: "ПАРДОХТ КАРДАМ — ФИРИСТОДАНИ ТАСДИҚ",
+    payLaterInfo: "Фармоиши шумо ба фурӯшанда фиристода мешавад. Пардохт ва расониданро алоҳида мувофиқа мекунем.",
     sendInfo: "Пас аз пахш кардан WhatsApp кушода мешавад. Паёмро санҷида, «Фиристодан»-ро пахш кунед.",
     color: "Ранг",
     close: "Пӯшидан",
@@ -237,13 +249,64 @@ const translations = {
     orderComment: "Шарҳ",
     confirmation: "Лутфан фармоишро тасдиқ кунед.",
     paymentChoice: "Тарзи фармоиш",
-    paymentNowMessage: "Мехоҳам ҳозир пардохт кунам. Лутфан маълумоти пардохтро фиристед.",
+    paymentNowMessage: "Мехоҳам тавассути Dushanbe City пардохт кунам. Лутфан маблағи ниҳоии фармоишро тасдиқ кунед.",
     paymentLaterMessage: "Мехоҳам бе пардохти пешакӣ фармоиш диҳам. Лутфан фармоиш ва шартҳои пардохтро тасдиқ кунед.",
+    paidMessage: "Ман тавассути Dushanbe City маблағро интиқол додам. Тасдиқи пардохтро мефиристам.",
   },
 };
 
-const benefits = ["delivery", "quality", "presents", "support"] as const;
-const benefitNumbers = ["01", "02", "03", "04"];
+function BenefitIcon({ type }: { type: string }) {
+  const common = {
+    width: 38,
+    height: 38,
+    viewBox: "0 0 48 48",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.5,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+  };
+
+  if (type === "delivery") {
+    return (
+      <svg {...common}>
+        <path d="M5 13h23v20H5z" />
+        <path d="M28 20h8l7 8v5H28z" />
+        <circle cx="14" cy="35" r="4" />
+        <circle cx="36" cy="35" r="4" />
+        <path d="M31 20v8h12" />
+      </svg>
+    );
+  }
+
+  if (type === "quality") {
+    return (
+      <svg {...common}>
+        <path d="M24 5 40 11v12c0 10-7 16-16 20C15 39 8 33 8 23V11z" />
+        <path d="m16 24 6 6 11-12" />
+      </svg>
+    );
+  }
+
+  if (type === "presents") {
+    return (
+      <svg {...common}>
+        <path d="M7 21h34v22H7z" />
+        <path d="M5 15h38v8H5z" />
+        <path d="M24 15v28" />
+        <path d="M24 15c-12 0-17-11-8-11 6 0 8 11 8 11Z" />
+        <path d="M24 15c12 0 17-11 8-11-6 0-8 11-8 11Z" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg {...common}>
+      <path d="M7 9h34v25H22l-10 8v-8H7z" />
+      <path d="M15 18h18M15 25h12" />
+    </svg>
+  );
+}
 
 export default function Home() {
   const [lang, setLang] = useState<Lang>("ru");
@@ -254,6 +317,7 @@ export default function Home() {
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
   const [note, setNote] = useState("");
+  const [copied, setCopied] = useState(false);
 
   const t = translations[lang];
   const product = selected === null ? null : products[selected];
@@ -261,20 +325,20 @@ export default function Home() {
   function closeOrder() {
     setSelected(null);
     setStep("details");
+    setCopied(false);
   }
 
-  function continueToPayment(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setStep("payment");
-  }
+  function orderMessage(payment: "now" | "later" | "paid") {
+    if (!product) return "";
 
-  function sendOrder(paymentType: "now" | "later") {
-    if (!product) return;
+    const paymentText =
+      payment === "now"
+        ? t.paymentNowMessage
+        : payment === "paid"
+          ? t.paidMessage
+          : t.paymentLaterMessage;
 
-    const paymentMessage =
-      paymentType === "now" ? t.paymentNowMessage : t.paymentLaterMessage;
-
-    const message = [
+    return [
       t.orderMessage,
       "",
       `${t.product}: ${product.name}`,
@@ -286,16 +350,47 @@ export default function Home() {
       `${t.orderAddress}: ${address}`,
       `${t.orderComment}: ${note || t.noComment}`,
       "",
-      `${t.paymentChoice}: ${paymentType === "now" ? t.payNow : t.payLater}`,
-      paymentMessage,
+      `${t.paymentChoice}: ${
+        payment === "now"
+          ? t.payNow
+          : payment === "paid"
+            ? t.payNow
+            : t.payLater
+      }`,
+      paymentText,
       "",
       t.confirmation,
     ].join("\n");
+  }
 
+  function sendWhatsApp(payment: "now" | "later" | "paid") {
+    const message = orderMessage(payment);
     const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank");
     closeOrder();
   }
+
+  async function copyPaymentNumber() {
+    try {
+      await navigator.clipboard.writeText(dushanbeCityNumber);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+      window.prompt("Скопируйте номер Dushanbe City:", dushanbeCityNumber);
+    }
+  }
+
+  function continueToPayment(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setStep("payment");
+  }
+
+  const benefitItems = [
+    { key: "delivery", icon: "delivery" },
+    { key: "quality", icon: "quality" },
+    { key: "presents", icon: "presents" },
+    { key: "support", icon: "support" },
+  ] as const;
 
   return (
     <main className="min-h-screen bg-[#FAF8F3] text-[#30291F]">
@@ -413,7 +508,7 @@ export default function Home() {
               <div className="p-5">
                 <div className="flex items-center gap-2">
                   <span
-                    className="h-4 w-4 rounded-full border border-[#D8CEBF]"
+                    className="inline-block h-4 w-4 shrink-0 rounded-full border border-[#D8CEBF]"
                     style={{ backgroundColor: item.hex }}
                   />
                   <span className="text-xs text-[#897F71]">{item.color[lang]}</span>
@@ -429,11 +524,11 @@ export default function Home() {
                   </div>
                   <div className="flex justify-between py-1">
                     <span className="text-[#897F71]">{t.material}</span>
-                    <span>{t.уточняется}</span>
+                    <span>{t.pending}</span>
                   </div>
                   <div className="flex justify-between py-1">
                     <span className="text-[#897F71]">{t.price}</span>
-                    <span>{t.уточняется}</span>
+                    <span>{t.pending}</span>
                   </div>
                 </div>
                 <button
@@ -456,13 +551,19 @@ export default function Home() {
         <div className="mx-auto max-w-6xl">
           <p className="text-center text-xs tracking-[0.3em] text-[#A1845D]">{t.why}</p>
           <h2 className="mt-4 text-center text-3xl font-light">{t.care}</h2>
+
           <div className="mt-12 grid grid-cols-2 gap-8 md:grid-cols-4">
-            {benefits.map((key, index) => (
-              <div key={key} className="text-center">
-                <p className="text-sm text-[#B39569]">{benefitNumbers[index]}</p>
-                <h3 className="mt-3 text-sm font-medium">{t[key]}</h3>
+            {benefitItems.map((item, index) => (
+              <div key={item.key} className="flex flex-col items-center text-center">
+                <div className="text-[#A1845D]">
+                  <BenefitIcon type={item.icon} />
+                </div>
+                <p className="mt-3 text-sm text-[#B39569]">0{index + 1}</p>
+                <h3 className="mt-2 text-sm font-medium">
+                  {t[item.key]}
+                </h3>
                 <p className="mt-2 text-xs leading-5 text-[#776F63]">
-                  {t[`${key}Text` as keyof typeof t]}
+                  {t[`${item.key}Text` as keyof typeof t]}
                 </p>
               </div>
             ))}
@@ -545,7 +646,7 @@ export default function Home() {
               </div>
             </div>
 
-            {step === "details" ? (
+            {step === "details" && (
               <form onSubmit={continueToPayment} className="mt-6 space-y-4">
                 <label className="block text-sm">
                   {t.yourName}
@@ -613,29 +714,29 @@ export default function Home() {
                   {t.continue}
                 </button>
               </form>
-            ) : (
+            )}
+
+            {step === "payment" && (
               <div className="mt-6 space-y-4">
                 <h3 className="text-center text-lg">{t.paymentTitle}</h3>
                 <p className="text-center text-sm text-[#776F63]">{t.paymentText}</p>
 
                 <button
                   type="button"
-                  onClick={() => sendOrder("now")}
+                  onClick={() => setStep("city")}
                   className="w-full bg-[#30291F] px-5 py-4 text-xs tracking-widest text-white transition hover:bg-[#A1845D]"
                 >
                   {t.payNow}
                 </button>
-                <p className="text-center text-xs leading-5 text-[#897F71]">
-                  {t.payNowInfo}
-                </p>
 
                 <button
                   type="button"
-                  onClick={() => sendOrder("later")}
+                  onClick={() => sendWhatsApp("later")}
                   className="w-full border border-[#B39569] px-5 py-4 text-xs tracking-widest text-[#30291F] transition hover:bg-[#F1EDE5]"
                 >
                   {t.payLater}
                 </button>
+
                 <p className="text-center text-xs leading-5 text-[#897F71]">
                   {t.payLaterInfo}
                 </p>
@@ -643,6 +744,49 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => setStep("details")}
+                  className="w-full py-3 text-xs tracking-widest text-[#776F63]"
+                >
+                  {t.back}
+                </button>
+              </div>
+            )}
+
+            {step === "city" && (
+              <div className="mt-6 space-y-5">
+                <h3 className="text-center text-lg">{t.cityTitle}</h3>
+
+                <div className="border border-[#D8CEBF] bg-white p-5 text-center">
+                  <p className="text-xs tracking-widest text-[#897F71]">
+                    DUSHANBE CITY
+                  </p>
+                  <p className="mt-4 text-3xl font-semibold tracking-widest">
+                    {dushanbeCityNumber}
+                  </p>
+                  <p className="mt-2 text-xs text-[#897F71]">{t.cityNumber}</p>
+                  <button
+                    type="button"
+                    onClick={copyPaymentNumber}
+                    className="mt-5 w-full border border-[#B39569] px-4 py-3 text-xs tracking-widest"
+                  >
+                    {copied ? t.copied : t.copy}
+                  </button>
+                </div>
+
+                <p className="text-sm leading-6 text-[#776F63]">
+                  {t.cityInfo}
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => sendWhatsApp("paid")}
+                  className="w-full bg-[#30291F] px-5 py-4 text-xs tracking-widest text-white transition hover:bg-[#A1845D]"
+                >
+                  {t.paid}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setStep("payment")}
                   className="w-full py-3 text-xs tracking-widest text-[#776F63]"
                 >
                   {t.back}
