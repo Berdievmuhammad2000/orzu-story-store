@@ -127,7 +127,7 @@ export default function Home() {
 
         <div className="border border-[#E8E0D3] bg-[#F1EDE5] p-3">
           <img
-            src="/products/prayer-mats.jpg"
+            src="/products/IMG-20270101-WA4231.jpg"
             alt="Коллекция джойнамазов ORZU STORY"
             className="h-auto max-h-[550px] w-full object-contain"
           />
@@ -181,7 +181,7 @@ export default function Home() {
         <div className="mt-12 grid items-center gap-10 md:grid-cols-2">
           <div className="border border-[#E8E0D3] bg-[#F1EDE5] p-3">
             <img
-              src="/products/prayer-mats.jpg"
+              src="/products/IMG-20270101-WA4231.jpg"
               alt="Семь цветов коллекции JOYNAMAZ"
               className="h-auto w-full object-contain"
             />
