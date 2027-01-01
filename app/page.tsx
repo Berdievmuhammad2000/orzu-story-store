@@ -3,69 +3,228 @@
 
 import { useState } from "react";
 
+type Lang = "ru" | "tj";
+
 const whatsappNumber = "992904044474";
-const instagramUrl = "https://www.instagram.com/orzustory.tj/";
+const instagramDirect = "https://ig.me/m/orzustory.tj";
 
 const products = [
   {
     name: "JOYNAMAZ LILAC",
-    color: "Сиреневый",
+    color: { ru: "Сиреневый", tj: "Бунафш" },
     image: "IMG-20270101-WA5828.jpg",
-    description: "Элегантный сиреневый джойнамаз с цветочным орнаментом.",
+    description: {
+      ru: "Элегантный сиреневый джойнамаз с цветочным орнаментом.",
+      tj: "Ҷойнамози зебои бунафш бо нақши гулдор.",
+    },
     hex: "#A77BB5",
   },
   {
     name: "JOYNAMAZ BLUE",
-    color: "Синий",
+    color: { ru: "Синий", tj: "Кабуд" },
     image: "IMG-20270101-WA5912.jpg",
-    description: "Изящный джойнамаз в синем оттенке.",
+    description: {
+      ru: "Изящный джойнамаз в синем оттенке.",
+      tj: "Ҷойнамози зебо бо ранги кабуд.",
+    },
     hex: "#527DA5",
   },
   {
     name: "JOYNAMAZ SKY",
-    color: "Голубой",
+    color: { ru: "Голубой", tj: "Осмонӣ" },
     image: "IMG-20270101-WA6271.jpg",
-    description: "Нежный голубой оттенок с декоративным оформлением.",
+    description: {
+      ru: "Нежный голубой оттенок с декоративным оформлением.",
+      tj: "Ҷойнамози нозук бо ранги осмонӣ.",
+    },
     hex: "#A9D2E0",
   },
   {
     name: "JOYNAMAZ PINK",
-    color: "Розовый",
+    color: { ru: "Розовый", tj: "Гулобӣ" },
     image: "IMG-20270101-WA6384.jpg",
-    description: "Утончённый розовый джойнамаз.",
+    description: {
+      ru: "Утончённый розовый джойнамаз.",
+      tj: "Ҷойнамози зебо бо ранги гулобӣ.",
+    },
     hex: "#EBA6B5",
   },
   {
     name: "JOYNAMAZ MILK",
-    color: "Молочный",
+    color: { ru: "Молочный", tj: "Ширранг" },
     image: "IMG-20270101-WA7963.jpg",
-    description: "Мягкий молочный оттенок для элегантного образа.",
+    description: {
+      ru: "Мягкий молочный оттенок для элегантного образа.",
+      tj: "Ҷойнамози зебо бо ранги ширранг.",
+    },
     hex: "#F4EBDD",
   },
   {
     name: "JOYNAMAZ BEIGE",
-    color: "Бежевый",
+    color: { ru: "Бежевый", tj: "Бежевӣ" },
     image: "IMG-20270101-WA8721.jpg",
-    description: "Спокойный бежевый оттенок с цветочным дизайном.",
+    description: {
+      ru: "Спокойный бежевый оттенок с цветочным дизайном.",
+      tj: "Ҷойнамози зебо бо ранги бежевӣ.",
+    },
     hex: "#D8C49D",
   },
   {
     name: "JOYNAMAZ BLACK",
-    color: "Чёрный",
+    color: { ru: "Чёрный", tj: "Сиёҳ" },
     image: "IMG-20270101-WA9076.jpg",
-    description: "Классический тёмный вариант коллекции.",
+    description: {
+      ru: "Классический тёмный вариант коллекции.",
+      tj: "Ҷойнамози классикӣ бо ранги сиёҳ.",
+    },
     hex: "#171717",
   },
 ];
 
-const benefits = [
-  ["01", "Доставка", "По всему Таджикистану"],
-  ["02", "Внимание к качеству", "Забота о каждой детали"],
-  ["03", "Красивые подарки", "Для особенных моментов"],
-  ["04", "Поддержка", "Помощь при оформлении заказа"],
-];
+const translations = {
+  ru: {
+    catalog: "КАТАЛОГ",
+    heroLabel: "КРАСОТА • ТРАДИЦИИ • ЗАБОТА",
+    heroTitle: "Особенные вещи для особенных моментов.",
+    heroText: "ORZU STORY — пространство красивых и продуманных вещей для поклонения, подарков и повседневной жизни.",
+    choose: "ВЫБРАТЬ ДЖОЙНАМАЗ",
+    collection: "КОЛЛЕКЦИЯ ORZU STORY",
+    ourProducts: "НАША ПРОДУКЦИЯ",
+    catalogTitle: "Каталог ORZU STORY",
+    prayerMats: "Джойнамазы",
+    prayerDescription: "Коллекция ковриков для намаза.",
+    viewProducts: "СМОТРЕТЬ ТОВАРЫ →",
+    tasbehs: "Тасбехи",
+    tasbehDescription: "Аксессуары для ежедневного зикра.",
+    gifts: "Подарочные наборы",
+    giftDescription: "Особенные подарки для близких.",
+    soon: "СКОРО",
+    firstCollection: "ПЕРВАЯ КОЛЛЕКЦИЯ",
+    mats: "КОВРИКИ ДЛЯ НАМАЗА",
+    collectionText: "Выберите понравившийся цвет, изучите фотографию и оформите заказ прямо на сайте.",
+    size: "Размер",
+    material: "Материал",
+    price: "Цена",
+    уточняется: "Уточняется",
+    order: "ЗАКАЗАТЬ",
+    why: "ПОЧЕМУ ORZU STORY",
+    care: "Забота в каждой детали",
+    delivery: "Доставка",
+    deliveryText: "По всему Таджикистану",
+    quality: "Внимание к качеству",
+    qualityText: "Забота о каждой детали",
+    presents: "Красивые подарки",
+    presentsText: "Для особенных моментов",
+    support: "Поддержка",
+    supportText: "Помощь при оформлении заказа",
+    philosophy: "НАША ФИЛОСОФИЯ",
+    philosophyTitle: "Внимание к каждой детали",
+    philosophyText: "Мы стремимся выбирать красивые, практичные и особенные вещи, которые приносят радость вам и вашим близким.",
+    contactTitle: "Выберите то, что вам близко",
+    contactText: "Оформляйте заказ через наш сайт или свяжитесь с нами.",
+    whatsapp: "WHATSAPP",
+    instagram: "INSTAGRAM DIRECT",
+    footer: "ВСЕ ПРАВА ЗАЩИЩЕНЫ.",
+    orderTitle: "ЗАКАЗ",
+    yourName: "Ваше имя",
+    namePlaceholder: "Введите имя",
+    yourPhone: "Номер телефона",
+    phonePlaceholder: "+992 ...",
+    quantity: "Количество",
+    address: "Адрес доставки",
+    addressPlaceholder: "Город, улица, адрес",
+    comment: "Комментарий (необязательно)",
+    commentPlaceholder: "Дополнительная информация",
+    sendOrder: "ОТПРАВИТЬ ЗАКАЗ В WHATSAPP",
+    sendInfo: "После нажатия откроется WhatsApp с заполненным сообщением. Подтвердите отправку в приложении.",
+    color: "Цвет",
+    close: "Закрыть",
+    noComment: "Нет",
+    orderMessage: "НОВЫЙ ЗАКАЗ — ORZU STORY",
+    product: "Товар",
+    orderColor: "Цвет",
+    orderQuantity: "Количество",
+    customer: "Имя",
+    orderPhone: "Телефон",
+    orderAddress: "Адрес доставки",
+    orderComment: "Комментарий",
+    confirmation: "Прошу подтвердить заказ.",
+  },
+  tj: {
+    catalog: "МАҲСУЛОТ",
+    heroLabel: "ЗЕБОӢ • АНЪАНА • ҒАМХОРӢ",
+    heroTitle: "Чизҳои махсус барои лаҳзаҳои махсус.",
+    heroText: "ORZU STORY — мағозаи ашёи зебо ва интихобшуда барои ибодат, туҳфа ва зиндагии ҳаррӯза.",
+    choose: "ИНТИХОБИ ҶОЙНОМОЗ",
+    collection: "КОЛЛЕКСИЯИ ORZU STORY",
+    ourProducts: "МАҲСУЛОТИ МО",
+    catalogTitle: "Феҳристи ORZU STORY",
+    prayerMats: "Ҷойнамозҳо",
+    prayerDescription: "Маҷмӯаи ҷойнамозҳо барои намоз.",
+    viewProducts: "ДИДАНИ МАҲСУЛОТ →",
+    tasbehs: "Тасбеҳҳо",
+    tasbehDescription: "Лавозимот барои зикри ҳаррӯза.",
+    gifts: "Маҷмӯаҳои туҳфавӣ",
+    giftDescription: "Туҳфаҳои махсус барои наздикон.",
+    soon: "БА НАЗДИКӢ",
+    firstCollection: "КОЛЛЕКСИЯИ АВВАЛ",
+    mats: "ҶОЙНОМОЗҲО",
+    collectionText: "Ранги писандидаатонро интихоб кунед, аксро бинед ва мустақиман аз сомона фармоиш диҳед.",
+    size: "Андоза",
+    material: "Мавод",
+    price: "Нарх",
+    уточняется: "Муайян карда мешавад",
+    order: "ФАРМОИШ",
+    why: "ЧАРО ORZU STORY",
+    care: "Ғамхорӣ дар ҳар ҷузъиёт",
+    delivery: "Расонидан",
+    deliveryText: "Дар саросари Тоҷикистон",
+    quality: "Диққат ба сифат",
+    qualityText: "Ғамхорӣ ба ҳар ҷузъиёт",
+    presents: "Туҳфаҳои зебо",
+    presentsText: "Барои лаҳзаҳои махсус",
+    support: "Дастгирӣ",
+    supportText: "Кӯмак ҳангоми фармоиш",
+    philosophy: "ФАЛСАФАИ МО",
+    philosophyTitle: "Диққат ба ҳар ҷузъиёт",
+    philosophyText: "Мо мекӯшем ашёи зебо, амалӣ ва махсусро интихоб кунем, ки ба шумо ва наздиконатон хурсандӣ меоранд.",
+    contactTitle: "Он чизеро интихоб кунед, ки ба шумо писанд аст",
+    contactText: "Тавассути сомонаи мо фармоиш диҳед ё бо мо тамос гиред.",
+    whatsapp: "WHATSAPP",
+    instagram: "INSTAGRAM DIRECT",
+    footer: "ҲАМАИ ҲУҚУҚҲО ҲИФЗ ШУДААНД.",
+    orderTitle: "ФАРМОИШ",
+    yourName: "Номи шумо",
+    namePlaceholder: "Номи худро нависед",
+    yourPhone: "Рақами телефон",
+    phonePlaceholder: "+992 ...",
+    quantity: "Миқдор",
+    address: "Суроғаи расонидан",
+    addressPlaceholder: "Шаҳр, кӯча, суроға",
+    comment: "Шарҳ (ихтиёрӣ)",
+    commentPlaceholder: "Маълумоти иловагӣ",
+    sendOrder: "ФАРМОИШРО БА WHATSAPP ФИРИСТОДАН",
+    sendInfo: "Пас аз пахш кардан WhatsApp бо паёми омодашуда кушода мешавад. Фиристодани паёмро тасдиқ кунед.",
+    color: "Ранг",
+    close: "Пӯшидан",
+    noComment: "Нест",
+    orderMessage: "ФАРМОИШИ НАВ — ORZU STORY",
+    product: "Маҳсулот",
+    orderColor: "Ранг",
+    orderQuantity: "Миқдор",
+    customer: "Ном",
+    orderPhone: "Телефон",
+    orderAddress: "Суроғаи расонидан",
+    orderComment: "Шарҳ",
+    confirmation: "Лутфан фармоишро тасдиқ кунед.",
+  },
+};
+
+const benefits = ["delivery", "quality", "presents", "support"] as const;
+const benefitNumbers = ["01", "02", "03", "04"];
 
 export default function Home() {
+  const [lang, setLang] = useState<Lang>("ru");
   const [selected, setSelected] = useState<number | null>(null);
   const [quantity, setQuantity] = useState(1);
   const [name, setName] = useState("");
@@ -73,26 +232,26 @@ export default function Home() {
   const [address, setAddress] = useState("");
   const [note, setNote] = useState("");
 
+  const t = translations[lang];
   const product = selected === null ? null : products[selected];
 
   function sendOrder(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-
     if (!product) return;
 
     const message = [
-      "НОВЫЙ ЗАКАЗ — ORZU STORY",
+      t.orderMessage,
       "",
-      `Товар: ${product.name}`,
-      `Цвет: ${product.color}`,
-      `Количество: ${quantity}`,
+      `${t.product}: ${product.name}`,
+      `${t.orderColor}: ${product.color[lang]}`,
+      `${t.orderQuantity}: ${quantity}`,
       "",
-      `Имя: ${name}`,
-      `Телефон: ${phone}`,
-      `Адрес доставки: ${address}`,
-      `Комментарий: ${note || "Нет"}`,
+      `${t.customer}: ${name}`,
+      `${t.orderPhone}: ${phone}`,
+      `${t.orderAddress}: ${address}`,
+      `${t.orderComment}: ${note || t.noComment}`,
       "",
-      "Прошу подтвердить заказ.",
+      t.confirmation,
     ].join("\n");
 
     const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
@@ -102,51 +261,64 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-[#FAF8F3] text-[#30291F]">
       <header className="sticky top-0 z-40 border-b border-[#E8E0D3] bg-[#FAF8F3]/95 px-5 py-5 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
           <a href="#" className="text-xl font-semibold tracking-[0.2em]">
             ORZU STORY
           </a>
-          <a
-            href="#catalog"
-            className="border border-[#B39569] px-4 py-2 text-xs tracking-wider"
-          >
-            КАТАЛОГ
-          </a>
+
+          <div className="flex items-center gap-3">
+            <div className="flex border border-[#D8CEBF] text-xs">
+              <button
+                onClick={() => setLang("ru")}
+                className={`px-3 py-2 ${lang === "ru" ? "bg-[#30291F] text-white" : ""}`}
+              >
+                RU
+              </button>
+              <button
+                onClick={() => setLang("tj")}
+                className={`px-3 py-2 ${lang === "tj" ? "bg-[#30291F] text-white" : ""}`}
+              >
+                TJ
+              </button>
+            </div>
+
+            <a
+              href="#catalog"
+              className="border border-[#B39569] px-4 py-2 text-xs tracking-wider"
+            >
+              {t.catalog}
+            </a>
+          </div>
         </div>
       </header>
 
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-24">
         <div>
           <p className="mb-5 text-xs tracking-[0.3em] text-[#A1845D]">
-            КРАСОТА • ТРАДИЦИИ • ЗАБОТА
+            {t.heroLabel}
           </p>
           <h1 className="text-4xl font-light leading-tight md:text-6xl">
-            Особенные вещи
-            <br />
-            для особенных
-            <br />
-            моментов.
+            {t.heroTitle}
           </h1>
           <p className="mt-6 max-w-md text-sm leading-7 text-[#776F63]">
-            ORZU STORY — пространство красивых и продуманных вещей
-            для поклонения, подарков и повседневной жизни.
+            {t.heroText}
           </p>
           <a
             href="#joynamaz"
             className="mt-8 inline-block bg-[#30291F] px-8 py-4 text-xs tracking-widest text-white"
           >
-            ВЫБРАТЬ ДЖОЙНАМАЗ
+            {t.choose}
           </a>
         </div>
 
         <div className="border border-[#E8E0D3] bg-[#F1EDE5] p-3">
           <img
             src="/products/IMG-20270101-WA4231.jpg"
-            alt="Коллекция джойнамазов ORZU STORY"
+            alt="ORZU STORY"
             className="max-h-[550px] w-full object-contain"
           />
           <p className="py-3 text-center text-xs tracking-widest text-[#89785F]">
-            КОЛЛЕКЦИЯ ORZU STORY
+            {t.collection}
           </p>
         </div>
       </section>
@@ -154,38 +326,32 @@ export default function Home() {
       <section id="catalog" className="bg-[#F1EDE5] px-5 py-16">
         <div className="mx-auto max-w-6xl">
           <p className="text-center text-xs tracking-[0.3em] text-[#A1845D]">
-            НАША ПРОДУКЦИЯ
+            {t.ourProducts}
           </p>
           <h2 className="mt-4 text-center text-3xl font-light">
-            Каталог ORZU STORY
+            {t.catalogTitle}
           </h2>
 
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             <a href="#joynamaz" className="border border-[#E2D8C8] bg-[#FAF8F3] p-7">
               <span className="text-sm text-[#B39569]">01</span>
-              <h3 className="mt-5 text-xl">Джойнамазы</h3>
-              <p className="mt-3 text-sm text-[#776F63]">
-                Коллекция ковриков для намаза.
-              </p>
-              <p className="mt-5 text-xs tracking-wider text-[#A1845D]">
-                СМОТРЕТЬ ТОВАРЫ →
-              </p>
+              <h3 className="mt-5 text-xl">{t.prayerMats}</h3>
+              <p className="mt-3 text-sm text-[#776F63]">{t.prayerDescription}</p>
+              <p className="mt-5 text-xs tracking-wider text-[#A1845D]">{t.viewProducts}</p>
             </a>
+
             <div className="border border-[#E2D8C8] bg-[#FAF8F3] p-7">
               <span className="text-sm text-[#B39569]">02</span>
-              <h3 className="mt-5 text-xl">Тасбехи</h3>
-              <p className="mt-3 text-sm text-[#776F63]">
-                Аксессуары для ежедневного зикра.
-              </p>
-              <p className="mt-5 text-xs text-[#A1845D]">СКОРО</p>
+              <h3 className="mt-5 text-xl">{t.tasbehs}</h3>
+              <p className="mt-3 text-sm text-[#776F63]">{t.tasbehDescription}</p>
+              <p className="mt-5 text-xs text-[#A1845D]">{t.soon}</p>
             </div>
+
             <div className="border border-[#E2D8C8] bg-[#FAF8F3] p-7">
               <span className="text-sm text-[#B39569]">03</span>
-              <h3 className="mt-5 text-xl">Подарочные наборы</h3>
-              <p className="mt-3 text-sm text-[#776F63]">
-                Особенные подарки для близких.
-              </p>
-              <p className="mt-5 text-xs text-[#A1845D]">СКОРО</p>
+              <h3 className="mt-5 text-xl">{t.gifts}</h3>
+              <p className="mt-3 text-sm text-[#776F63]">{t.giftDescription}</p>
+              <p className="mt-5 text-xs text-[#A1845D]">{t.soon}</p>
             </div>
           </div>
         </div>
@@ -193,31 +359,21 @@ export default function Home() {
 
       <section id="joynamaz" className="mx-auto max-w-6xl px-5 py-20">
         <div className="text-center">
-          <p className="text-xs tracking-[0.3em] text-[#A1845D]">
-            ПЕРВАЯ КОЛЛЕКЦИЯ
-          </p>
-          <h2 className="mt-4 text-3xl font-light md:text-5xl">
-            JOYNAMAZ
-          </h2>
-          <p className="mt-3 text-sm tracking-widest text-[#A1845D]">
-            КОВРИКИ ДЛЯ НАМАЗА
-          </p>
+          <p className="text-xs tracking-[0.3em] text-[#A1845D]">{t.firstCollection}</p>
+          <h2 className="mt-4 text-3xl font-light md:text-5xl">JOYNAMAZ</h2>
+          <p className="mt-3 text-sm tracking-widest text-[#A1845D]">{t.mats}</p>
           <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#776F63]">
-            Выберите понравившийся цвет, изучите фотографию
-            и оформите заказ прямо на сайте.
+            {t.collectionText}
           </p>
         </div>
 
         <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((item, index) => (
-            <article
-              key={item.name}
-              className="overflow-hidden border border-[#E8E0D3] bg-white"
-            >
+            <article key={item.name} className="overflow-hidden border border-[#E8E0D3] bg-white">
               <div className="bg-[#F1EDE5] p-3">
                 <img
                   src={`/products/${item.image}`}
-                  alt={`${item.name} — ${item.color}`}
+                  alt={`${item.name} ${item.color[lang]}`}
                   className="h-[340px] w-full object-contain"
                 />
               </div>
@@ -228,28 +384,26 @@ export default function Home() {
                     className="h-4 w-4 rounded-full border border-[#D8CEBF]"
                     style={{ backgroundColor: item.hex }}
                   />
-                  <span className="text-xs text-[#897F71]">
-                    {item.color}
-                  </span>
+                  <span className="text-xs text-[#897F71]">{item.color[lang]}</span>
                 </div>
 
                 <h3 className="mt-3 text-xl">{item.name}</h3>
                 <p className="mt-3 min-h-12 text-sm leading-6 text-[#776F63]">
-                  {item.description}
+                  {item.description[lang]}
                 </p>
 
                 <div className="mt-4 border-t border-[#E8E0D3] pt-4 text-sm">
                   <div className="flex justify-between py-1">
-                    <span className="text-[#897F71]">Размер</span>
+                    <span className="text-[#897F71]">{t.size}</span>
                     <span>70 × 110 см</span>
                   </div>
                   <div className="flex justify-between py-1">
-                    <span className="text-[#897F71]">Материал</span>
-                    <span>Уточняется</span>
+                    <span className="text-[#897F71]">{t.material}</span>
+                    <span>{t.уточняется}</span>
                   </div>
                   <div className="flex justify-between py-1">
-                    <span className="text-[#897F71]">Цена</span>
-                    <span>Уточняется</span>
+                    <span className="text-[#897F71]">{t.price}</span>
+                    <span>{t.уточняется}</span>
                   </div>
                 </div>
 
@@ -260,7 +414,7 @@ export default function Home() {
                   }}
                   className="mt-6 w-full bg-[#30291F] px-5 py-4 text-xs tracking-widest text-white transition hover:bg-[#A1845D]"
                 >
-                  ЗАКАЗАТЬ
+                  {t.order}
                 </button>
               </div>
             </article>
@@ -270,19 +424,15 @@ export default function Home() {
 
       <section className="bg-[#F1EDE5] px-5 py-16">
         <div className="mx-auto max-w-6xl">
-          <p className="text-center text-xs tracking-[0.3em] text-[#A1845D]">
-            ПОЧЕМУ ORZU STORY
-          </p>
-          <h2 className="mt-4 text-center text-3xl font-light">
-            Забота в каждой детали
-          </h2>
+          <p className="text-center text-xs tracking-[0.3em] text-[#A1845D]">{t.why}</p>
+          <h2 className="mt-4 text-center text-3xl font-light">{t.care}</h2>
           <div className="mt-12 grid grid-cols-2 gap-8 md:grid-cols-4">
-            {benefits.map((item) => (
-              <div key={item[0]} className="text-center">
-                <p className="text-sm text-[#B39569]">{item[0]}</p>
-                <h3 className="mt-3 text-sm font-medium">{item[1]}</h3>
+            {benefits.map((key, index) => (
+              <div key={key} className="text-center">
+                <p className="text-sm text-[#B39569]">{benefitNumbers[index]}</p>
+                <h3 className="mt-3 text-sm font-medium">{t[key]}</h3>
                 <p className="mt-2 text-xs leading-5 text-[#776F63]">
-                  {item[2]}
+                  {t[`${key}Text` as keyof typeof t]}
                 </p>
               </div>
             ))}
@@ -291,28 +441,20 @@ export default function Home() {
       </section>
 
       <section className="px-5 py-16 text-center">
-        <p className="text-xs tracking-[0.3em] text-[#A1845D]">
-          НАША ФИЛОСОФИЯ
-        </p>
-        <h2 className="mt-5 text-3xl font-light">
-          Внимание к каждой детали
-        </h2>
+        <p className="text-xs tracking-[0.3em] text-[#A1845D]">{t.philosophy}</p>
+        <h2 className="mt-5 text-3xl font-light">{t.philosophyTitle}</h2>
         <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#776F63]">
-          Мы стремимся выбирать красивые, практичные и особенные
-          вещи, которые приносят радость вам и вашим близким.
+          {t.philosophyText}
         </p>
       </section>
 
       <section id="contacts" className="bg-[#30291F] px-5 py-16 text-center text-white">
-        <p className="text-xs tracking-[0.3em] text-[#D1B98F]">
-          ORZU STORY
-        </p>
-        <h2 className="mt-5 text-3xl font-light">
-          Выберите то, что вам близко
-        </h2>
+        <p className="text-xs tracking-[0.3em] text-[#D1B98F]">ORZU STORY</p>
+        <h2 className="mt-5 text-3xl font-light">{t.contactTitle}</h2>
         <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-[#D6CEC1]">
-          Оформляйте заказ через наш сайт или свяжитесь с нами.
+          {t.contactText}
         </p>
+
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <a
             href={`https://wa.me/${whatsappNumber}`}
@@ -320,21 +462,21 @@ export default function Home() {
             rel="noreferrer"
             className="bg-[#D1B98F] px-7 py-4 text-xs tracking-widest text-[#30291F]"
           >
-            WHATSAPP
+            {t.whatsapp}
           </a>
           <a
-            href={instagramUrl}
+            href={instagramDirect}
             target="_blank"
             rel="noreferrer"
             className="border border-[#D1B98F] px-7 py-4 text-xs tracking-widest text-white"
           >
-            INSTAGRAM
+            {t.instagram}
           </a>
         </div>
       </section>
 
       <footer className="bg-[#241F19] px-5 py-5 text-center text-xs tracking-wider text-[#B9AD9B]">
-        © 2027 ORZU STORY. ВСЕ ПРАВА ЗАЩИЩЕНЫ.
+        © 2027 ORZU STORY. {t.footer}
       </footer>
 
       {product && (
@@ -348,13 +490,13 @@ export default function Home() {
           >
             <div className="flex items-center justify-between">
               <p className="text-xs tracking-[0.2em] text-[#A1845D]">
-                ORZU STORY • ЗАКАЗ
+                ORZU STORY • {t.orderTitle}
               </p>
               <button
                 type="button"
                 onClick={() => setSelected(null)}
                 className="text-2xl text-[#776F63]"
-                aria-label="Закрыть"
+                aria-label={t.close}
               >
                 ×
               </button>
@@ -369,68 +511,66 @@ export default function Home() {
               <div>
                 <h3 className="text-lg">{product.name}</h3>
                 <p className="mt-1 text-sm text-[#776F63]">
-                  Цвет: {product.color}
+                  {t.color}: {product.color[lang]}
                 </p>
               </div>
             </div>
 
             <form onSubmit={sendOrder} className="mt-6 space-y-4">
               <label className="block text-sm">
-                Ваше имя
+                {t.yourName}
                 <input
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Введите имя"
+                  placeholder={t.namePlaceholder}
                   className="mt-2 w-full border border-[#D8CEBF] bg-white px-4 py-3 outline-none focus:border-[#A1845D]"
                 />
               </label>
 
               <label className="block text-sm">
-                Номер телефона
+                {t.yourPhone}
                 <input
                   required
                   type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+992 ..."
+                  placeholder={t.phonePlaceholder}
                   className="mt-2 w-full border border-[#D8CEBF] bg-white px-4 py-3 outline-none focus:border-[#A1845D]"
                 />
               </label>
 
               <label className="block text-sm">
-                Количество
+                {t.quantity}
                 <input
                   required
                   type="number"
                   min="1"
                   max="50"
                   value={quantity}
-                  onChange={(e) =>
-                    setQuantity(Math.max(1, Number(e.target.value)))
-                  }
+                  onChange={(e) => setQuantity(Math.max(1, Number(e.target.value)))}
                   className="mt-2 w-full border border-[#D8CEBF] bg-white px-4 py-3 outline-none focus:border-[#A1845D]"
                 />
               </label>
 
               <label className="block text-sm">
-                Адрес доставки
+                {t.address}
                 <textarea
                   required
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
-                  placeholder="Город, улица, адрес"
+                  placeholder={t.addressPlaceholder}
                   rows={2}
                   className="mt-2 w-full border border-[#D8CEBF] bg-white px-4 py-3 outline-none focus:border-[#A1845D]"
                 />
               </label>
 
               <label className="block text-sm">
-                Комментарий (необязательно)
+                {t.comment}
                 <textarea
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
-                  placeholder="Дополнительная информация"
+                  placeholder={t.commentPlaceholder}
                   rows={2}
                   className="mt-2 w-full border border-[#D8CEBF] bg-white px-4 py-3 outline-none focus:border-[#A1845D]"
                 />
@@ -440,13 +580,21 @@ export default function Home() {
                 type="submit"
                 className="w-full bg-[#30291F] px-5 py-4 text-xs tracking-widest text-white transition hover:bg-[#A1845D]"
               >
-                ОТПРАВИТЬ ЗАКАЗ В WHATSAPP
+                {t.sendOrder}
               </button>
 
               <p className="text-center text-xs leading-5 text-[#897F71]">
-                После нажатия откроется WhatsApp с заполненным
-                сообщением. Подтвердите отправку в приложении.
+                {t.sendInfo}
               </p>
+
+              <a
+                href={instagramDirect}
+                target="_blank"
+                rel="noreferrer"
+                className="block w-full border border-[#B39569] px-5 py-4 text-center text-xs tracking-widest text-[#30291F]"
+              >
+                {t.instagram}
+              </a>
             </form>
           </div>
         </div>
