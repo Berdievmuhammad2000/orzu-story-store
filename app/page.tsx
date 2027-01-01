@@ -10,29 +10,19 @@ const instagramDirect = "https://ig.me/m/orzustory.tj";
 
 const products = [
   {
-    name: "JOYNAMAZ LILAC",
-    color: { ru: "Сиреневый", tj: "Бунафш" },
+    name: "JOYNAMAZ BEIGE",
+    color: { ru: "Бежевый", tj: "Бежевӣ" },
     image: "IMG-20270101-WA5828.jpg",
     description: {
-      ru: "Элегантный сиреневый джойнамаз с цветочным орнаментом.",
-      tj: "Ҷойнамози зебои бунафш бо нақши гулдор.",
+      ru: "Спокойный бежевый оттенок с цветочным дизайном.",
+      tj: "Ҷойнамози зебо бо ранги бежевӣ.",
     },
-    hex: "#A77BB5",
-  },
-  {
-    name: "JOYNAMAZ BLUE",
-    color: { ru: "Синий", tj: "Кабуд" },
-    image: "IMG-20270101-WA5912.jpg",
-    description: {
-      ru: "Изящный джойнамаз в синем оттенке.",
-      tj: "Ҷойнамози зебо бо ранги кабуд.",
-    },
-    hex: "#527DA5",
+    hex: "#D8C49D",
   },
   {
     name: "JOYNAMAZ SKY",
     color: { ru: "Голубой", tj: "Осмонӣ" },
-    image: "IMG-20270101-WA6271.jpg",
+    image: "IMG-20270101-WA6384.jpg",
     description: {
       ru: "Нежный голубой оттенок с декоративным оформлением.",
       tj: "Ҷойнамози нозук бо ранги осмонӣ.",
@@ -42,7 +32,7 @@ const products = [
   {
     name: "JOYNAMAZ PINK",
     color: { ru: "Розовый", tj: "Гулобӣ" },
-    image: "IMG-20270101-WA6384.jpg",
+    image: "IMG-20270101-WA6271.jpg",
     description: {
       ru: "Утончённый розовый джойнамаз.",
       tj: "Ҷойнамози зебо бо ранги гулобӣ.",
@@ -50,9 +40,29 @@ const products = [
     hex: "#EBA6B5",
   },
   {
+    name: "JOYNAMAZ LILAC",
+    color: { ru: "Сиреневый", tj: "Бунафш" },
+    image: "IMG-20270101-WA5912.jpg",
+    description: {
+      ru: "Элегантный сиреневый джойнамаз с цветочным орнаментом.",
+      tj: "Ҷойнамози зебои бунафш бо нақши гулдор.",
+    },
+    hex: "#A77BB5",
+  },
+  {
+    name: "JOYNAMAZ BLACK",
+    color: { ru: "Чёрный", tj: "Сиёҳ" },
+    image: "IMG-20270101-WA7963.jpg",
+    description: {
+      ru: "Классический тёмный вариант коллекции.",
+      tj: "Ҷойнамози классикӣ бо ранги сиёҳ.",
+    },
+    hex: "#171717",
+  },
+  {
     name: "JOYNAMAZ MILK",
     color: { ru: "Молочный", tj: "Ширранг" },
-    image: "IMG-20270101-WA7963.jpg",
+    image: "IMG-20270101-WA8721.jpg",
     description: {
       ru: "Мягкий молочный оттенок для элегантного образа.",
       tj: "Ҷойнамози зебо бо ранги ширранг.",
@@ -60,24 +70,14 @@ const products = [
     hex: "#F4EBDD",
   },
   {
-    name: "JOYNAMAZ BEIGE",
-    color: { ru: "Бежевый", tj: "Бежевӣ" },
-    image: "IMG-20270101-WA8721.jpg",
-    description: {
-      ru: "Спокойный бежевый оттенок с цветочным дизайном.",
-      tj: "Ҷойнамози зебо бо ранги бежевӣ.",
-    },
-    hex: "#D8C49D",
-  },
-  {
-    name: "JOYNAMAZ BLACK",
-    color: { ru: "Чёрный", tj: "Сиёҳ" },
+    name: "JOYNAMAZ BLUE",
+    color: { ru: "Синий", tj: "Кабуд" },
     image: "IMG-20270101-WA9076.jpg",
     description: {
-      ru: "Классический тёмный вариант коллекции.",
-      tj: "Ҷойнамози классикӣ бо ранги сиёҳ.",
+      ru: "Изящный джойнамаз в синем оттенке.",
+      tj: "Ҷойнамози зебо бо ранги кабуд.",
     },
-    hex: "#171717",
+    hex: "#527DA5",
   },
 ];
 
