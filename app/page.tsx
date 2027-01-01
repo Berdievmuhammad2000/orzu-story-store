@@ -1,9 +1,9 @@
-
 "use client";
 
 import { useState } from "react";
 
 type Lang = "ru" | "tj";
+type OrderStep = "details" | "payment";
 
 const whatsappNumber = "992904044474";
 const instagramDirect = "https://ig.me/m/orzustory.tj";
@@ -125,7 +125,7 @@ const translations = {
     whatsapp: "WHATSAPP",
     instagram: "INSTAGRAM DIRECT",
     footer: "ВСЕ ПРАВА ЗАЩИЩЕНЫ.",
-    orderTitle: "ЗАКАЗ",
+    orderTitle: "ОФОРМЛЕНИЕ ЗАКАЗА",
     yourName: "Ваше имя",
     namePlaceholder: "Введите имя",
     yourPhone: "Номер телефона",
@@ -135,8 +135,16 @@ const translations = {
     addressPlaceholder: "Город, улица, адрес",
     comment: "Комментарий (необязательно)",
     commentPlaceholder: "Дополнительная информация",
-    sendOrder: "ОТПРАВИТЬ ЗАКАЗ В WHATSAPP",
-    sendInfo: "После нажатия откроется WhatsApp с заполненным сообщением. Подтвердите отправку в приложении.",
+    continue: "ПРОДОЛЖИТЬ",
+    back: "← НАЗАД",
+    cancel: "ОТМЕНИТЬ",
+    paymentTitle: "ВЫБЕРИТЕ СПОСОБ ЗАКАЗА",
+    paymentText: "Как вы хотите оформить оплату?",
+    payNow: "ОПЛАТИТЬ СЕЙЧАС",
+    payLater: "ЗАКАЗАТЬ БЕЗ ОПЛАТЫ",
+    payNowInfo: "Мы откроем WhatsApp, чтобы согласовать оплату и отправить вам реквизиты.",
+    payLaterInfo: "Мы отправим заказ без предварительной оплаты. Детали подтвердим в WhatsApp.",
+    sendInfo: "После нажатия откроется WhatsApp. Проверьте сообщение и нажмите «Отправить».",
     color: "Цвет",
     close: "Закрыть",
     noComment: "Нет",
@@ -149,6 +157,9 @@ const translations = {
     orderAddress: "Адрес доставки",
     orderComment: "Комментарий",
     confirmation: "Прошу подтвердить заказ.",
+    paymentChoice: "Способ оформления",
+    paymentNowMessage: "Хочу оплатить сейчас. Пожалуйста, отправьте реквизиты для оплаты.",
+    paymentLaterMessage: "Хочу оформить заказ без предварительной оплаты. Прошу подтвердить заказ и условия оплаты.",
   },
   tj: {
     catalog: "МАҲСУЛОТ",
@@ -193,7 +204,7 @@ const translations = {
     whatsapp: "WHATSAPP",
     instagram: "INSTAGRAM DIRECT",
     footer: "ҲАМАИ ҲУҚУҚҲО ҲИФЗ ШУДААНД.",
-    orderTitle: "ФАРМОИШ",
+    orderTitle: "РАСМИКУНОНИИ ФАРМОИШ",
     yourName: "Номи шумо",
     namePlaceholder: "Номи худро нависед",
     yourPhone: "Рақами телефон",
@@ -203,8 +214,16 @@ const translations = {
     addressPlaceholder: "Шаҳр, кӯча, суроға",
     comment: "Шарҳ (ихтиёрӣ)",
     commentPlaceholder: "Маълумоти иловагӣ",
-    sendOrder: "ФАРМОИШРО БА WHATSAPP ФИРИСТОДАН",
-    sendInfo: "Пас аз пахш кардан WhatsApp бо паёми омодашуда кушода мешавад. Фиристодани паёмро тасдиқ кунед.",
+    continue: "ИДОМА ДОДАН",
+    back: "← БА ҚАФО",
+    cancel: "БЕКОР КАРДАН",
+    paymentTitle: "УСУЛИ ФАРМОИШРО ИНТИХОБ КУНЕД",
+    paymentText: "Тарзи пардохтро интихоб кунед.",
+    payNow: "ҲОЗИР ПАРДОХТ КАРДАН",
+    payLater: "БЕ ПЕШАКӢ ФАРМОИШ ДОДАН",
+    payNowInfo: "WhatsApp кушода мешавад, то ки пардохтро мувофиқа карда, маълумоти пардохтро фиристем.",
+    payLaterInfo: "Фармоишро бе пардохти пешакӣ мефиристем. Тафсилотро тавассути WhatsApp тасдиқ мекунем.",
+    sendInfo: "Пас аз пахш кардан WhatsApp кушода мешавад. Паёмро санҷида, «Фиристодан»-ро пахш кунед.",
     color: "Ранг",
     close: "Пӯшидан",
     noComment: "Нест",
@@ -217,6 +236,9 @@ const translations = {
     orderAddress: "Суроғаи расонидан",
     orderComment: "Шарҳ",
     confirmation: "Лутфан фармоишро тасдиқ кунед.",
+    paymentChoice: "Тарзи фармоиш",
+    paymentNowMessage: "Мехоҳам ҳозир пардохт кунам. Лутфан маълумоти пардохтро фиристед.",
+    paymentLaterMessage: "Мехоҳам бе пардохти пешакӣ фармоиш диҳам. Лутфан фармоиш ва шартҳои пардохтро тасдиқ кунед.",
   },
 };
 
@@ -226,6 +248,7 @@ const benefitNumbers = ["01", "02", "03", "04"];
 export default function Home() {
   const [lang, setLang] = useState<Lang>("ru");
   const [selected, setSelected] = useState<number | null>(null);
+  const [step, setStep] = useState<OrderStep>("details");
   const [quantity, setQuantity] = useState(1);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -235,9 +258,21 @@ export default function Home() {
   const t = translations[lang];
   const product = selected === null ? null : products[selected];
 
-  function sendOrder(e: React.FormEvent<HTMLFormElement>) {
+  function closeOrder() {
+    setSelected(null);
+    setStep("details");
+  }
+
+  function continueToPayment(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    setStep("payment");
+  }
+
+  function sendOrder(paymentType: "now" | "later") {
     if (!product) return;
+
+    const paymentMessage =
+      paymentType === "now" ? t.paymentNowMessage : t.paymentLaterMessage;
 
     const message = [
       t.orderMessage,
@@ -251,11 +286,15 @@ export default function Home() {
       `${t.orderAddress}: ${address}`,
       `${t.orderComment}: ${note || t.noComment}`,
       "",
+      `${t.paymentChoice}: ${paymentType === "now" ? t.payNow : t.payLater}`,
+      paymentMessage,
+      "",
       t.confirmation,
     ].join("\n");
 
     const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank");
+    closeOrder();
   }
 
   return (
@@ -265,7 +304,6 @@ export default function Home() {
           <a href="#" className="text-xl font-semibold tracking-[0.2em]">
             ORZU STORY
           </a>
-
           <div className="flex items-center gap-3">
             <div className="flex border border-[#D8CEBF] text-xs">
               <button
@@ -281,7 +319,6 @@ export default function Home() {
                 TJ
               </button>
             </div>
-
             <a
               href="#catalog"
               className="border border-[#B39569] px-4 py-2 text-xs tracking-wider"
@@ -310,7 +347,6 @@ export default function Home() {
             {t.choose}
           </a>
         </div>
-
         <div className="border border-[#E8E0D3] bg-[#F1EDE5] p-3">
           <img
             src="/products/IMG-20270101-WA4231.jpg"
@@ -331,7 +367,6 @@ export default function Home() {
           <h2 className="mt-4 text-center text-3xl font-light">
             {t.catalogTitle}
           </h2>
-
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             <a href="#joynamaz" className="border border-[#E2D8C8] bg-[#FAF8F3] p-7">
               <span className="text-sm text-[#B39569]">01</span>
@@ -339,14 +374,12 @@ export default function Home() {
               <p className="mt-3 text-sm text-[#776F63]">{t.prayerDescription}</p>
               <p className="mt-5 text-xs tracking-wider text-[#A1845D]">{t.viewProducts}</p>
             </a>
-
             <div className="border border-[#E2D8C8] bg-[#FAF8F3] p-7">
               <span className="text-sm text-[#B39569]">02</span>
               <h3 className="mt-5 text-xl">{t.tasbehs}</h3>
               <p className="mt-3 text-sm text-[#776F63]">{t.tasbehDescription}</p>
               <p className="mt-5 text-xs text-[#A1845D]">{t.soon}</p>
             </div>
-
             <div className="border border-[#E2D8C8] bg-[#FAF8F3] p-7">
               <span className="text-sm text-[#B39569]">03</span>
               <h3 className="mt-5 text-xl">{t.gifts}</h3>
@@ -377,7 +410,6 @@ export default function Home() {
                   className="h-[340px] w-full object-contain"
                 />
               </div>
-
               <div className="p-5">
                 <div className="flex items-center gap-2">
                   <span
@@ -386,12 +418,10 @@ export default function Home() {
                   />
                   <span className="text-xs text-[#897F71]">{item.color[lang]}</span>
                 </div>
-
                 <h3 className="mt-3 text-xl">{item.name}</h3>
                 <p className="mt-3 min-h-12 text-sm leading-6 text-[#776F63]">
                   {item.description[lang]}
                 </p>
-
                 <div className="mt-4 border-t border-[#E8E0D3] pt-4 text-sm">
                   <div className="flex justify-between py-1">
                     <span className="text-[#897F71]">{t.size}</span>
@@ -406,10 +436,10 @@ export default function Home() {
                     <span>{t.уточняется}</span>
                   </div>
                 </div>
-
                 <button
                   onClick={() => {
                     setSelected(index);
+                    setStep("details");
                     setQuantity(1);
                   }}
                   className="mt-6 w-full bg-[#30291F] px-5 py-4 text-xs tracking-widest text-white transition hover:bg-[#A1845D]"
@@ -454,7 +484,6 @@ export default function Home() {
         <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-[#D6CEC1]">
           {t.contactText}
         </p>
-
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <a
             href={`https://wa.me/${whatsappNumber}`}
@@ -482,7 +511,7 @@ export default function Home() {
       {product && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/60 p-4"
-          onClick={() => setSelected(null)}
+          onClick={closeOrder}
         >
           <div
             className="my-auto w-full max-w-lg bg-[#FAF8F3] p-6 shadow-2xl sm:p-8"
@@ -494,7 +523,7 @@ export default function Home() {
               </p>
               <button
                 type="button"
-                onClick={() => setSelected(null)}
+                onClick={closeOrder}
                 className="text-2xl text-[#776F63]"
                 aria-label={t.close}
               >
@@ -516,86 +545,131 @@ export default function Home() {
               </div>
             </div>
 
-            <form onSubmit={sendOrder} className="mt-6 space-y-4">
-              <label className="block text-sm">
-                {t.yourName}
-                <input
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder={t.namePlaceholder}
-                  className="mt-2 w-full border border-[#D8CEBF] bg-white px-4 py-3 outline-none focus:border-[#A1845D]"
-                />
-              </label>
+            {step === "details" ? (
+              <form onSubmit={continueToPayment} className="mt-6 space-y-4">
+                <label className="block text-sm">
+                  {t.yourName}
+                  <input
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder={t.namePlaceholder}
+                    className="mt-2 w-full border border-[#D8CEBF] bg-white px-4 py-3 outline-none focus:border-[#A1845D]"
+                  />
+                </label>
 
-              <label className="block text-sm">
-                {t.yourPhone}
-                <input
-                  required
-                  type="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder={t.phonePlaceholder}
-                  className="mt-2 w-full border border-[#D8CEBF] bg-white px-4 py-3 outline-none focus:border-[#A1845D]"
-                />
-              </label>
+                <label className="block text-sm">
+                  {t.yourPhone}
+                  <input
+                    required
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder={t.phonePlaceholder}
+                    className="mt-2 w-full border border-[#D8CEBF] bg-white px-4 py-3 outline-none focus:border-[#A1845D]"
+                  />
+                </label>
 
-              <label className="block text-sm">
-                {t.quantity}
-                <input
-                  required
-                  type="number"
-                  min="1"
-                  max="50"
-                  value={quantity}
-                  onChange={(e) => setQuantity(Math.max(1, Number(e.target.value)))}
-                  className="mt-2 w-full border border-[#D8CEBF] bg-white px-4 py-3 outline-none focus:border-[#A1845D]"
-                />
-              </label>
+                <label className="block text-sm">
+                  {t.quantity}
+                  <input
+                    required
+                    type="number"
+                    min="1"
+                    max="50"
+                    value={quantity}
+                    onChange={(e) => setQuantity(Math.max(1, Number(e.target.value)))}
+                    className="mt-2 w-full border border-[#D8CEBF] bg-white px-4 py-3 outline-none focus:border-[#A1845D]"
+                  />
+                </label>
 
-              <label className="block text-sm">
-                {t.address}
-                <textarea
-                  required
-                  value={address}
-                  onChange={(e) => setAddress(e.target.value)}
-                  placeholder={t.addressPlaceholder}
-                  rows={2}
-                  className="mt-2 w-full border border-[#D8CEBF] bg-white px-4 py-3 outline-none focus:border-[#A1845D]"
-                />
-              </label>
+                <label className="block text-sm">
+                  {t.address}
+                  <textarea
+                    required
+                    value={address}
+                    onChange={(e) => setAddress(e.target.value)}
+                    placeholder={t.addressPlaceholder}
+                    rows={2}
+                    className="mt-2 w-full border border-[#D8CEBF] bg-white px-4 py-3 outline-none focus:border-[#A1845D]"
+                  />
+                </label>
 
-              <label className="block text-sm">
-                {t.comment}
-                <textarea
-                  value={note}
-                  onChange={(e) => setNote(e.target.value)}
-                  placeholder={t.commentPlaceholder}
-                  rows={2}
-                  className="mt-2 w-full border border-[#D8CEBF] bg-white px-4 py-3 outline-none focus:border-[#A1845D]"
-                />
-              </label>
+                <label className="block text-sm">
+                  {t.comment}
+                  <textarea
+                    value={note}
+                    onChange={(e) => setNote(e.target.value)}
+                    placeholder={t.commentPlaceholder}
+                    rows={2}
+                    className="mt-2 w-full border border-[#D8CEBF] bg-white px-4 py-3 outline-none focus:border-[#A1845D]"
+                  />
+                </label>
 
-              <button
-                type="submit"
-                className="w-full bg-[#30291F] px-5 py-4 text-xs tracking-widest text-white transition hover:bg-[#A1845D]"
-              >
-                {t.sendOrder}
-              </button>
+                <button
+                  type="submit"
+                  className="w-full bg-[#30291F] px-5 py-4 text-xs tracking-widest text-white transition hover:bg-[#A1845D]"
+                >
+                  {t.continue}
+                </button>
+              </form>
+            ) : (
+              <div className="mt-6 space-y-4">
+                <h3 className="text-center text-lg">{t.paymentTitle}</h3>
+                <p className="text-center text-sm text-[#776F63]">{t.paymentText}</p>
 
-              <p className="text-center text-xs leading-5 text-[#897F71]">
-                {t.sendInfo}
-              </p>
+                <button
+                  type="button"
+                  onClick={() => sendOrder("now")}
+                  className="w-full bg-[#30291F] px-5 py-4 text-xs tracking-widest text-white transition hover:bg-[#A1845D]"
+                >
+                  {t.payNow}
+                </button>
+                <p className="text-center text-xs leading-5 text-[#897F71]">
+                  {t.payNowInfo}
+                </p>
 
-              <a
-                href={instagramDirect}
-                target="_blank"
-                rel="noreferrer"
-                className="block w-full border border-[#B39569] px-5 py-4 text-center text-xs tracking-widest text-[#30291F]"
-              >
-                {t.instagram}
-              </a>
-            </form>
+                <button
+                  type="button"
+                  onClick={() => sendOrder("later")}
+                  className="w-full border border-[#B39569] px-5 py-4 text-xs tracking-widest text-[#30291F] transition hover:bg-[#F1EDE5]"
+                >
+                  {t.payLater}
+                </button>
+                <p className="text-center text-xs leading-5 text-[#897F71]">
+                  {t.payLaterInfo}
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => setStep("details")}
+                  className="w-full py-3 text-xs tracking-widest text-[#776F63]"
+                >
+                  {t.back}
+                </button>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={closeOrder}
+              className="mt-3 w-full py-3 text-xs tracking-widest text-[#A1845D]"
+            >
+              {t.cancel}
+            </button>
+
+            <p className="mt-2 text-center text-xs leading-5 text-[#897F71]">
+              {t.sendInfo}
+            </p>
+
+            <a
+              href={instagramDirect}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 block w-full border border-[#B39569] px-5 py-4 text-center text-xs tracking-widest text-[#30291F]"
+            >
+              {t.instagram}
+            </a>
           </div>
         </div>
       )}
