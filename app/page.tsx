@@ -1,218 +1,141 @@
-
-import {
-  ShoppingBag,
-  Search,
-  Menu,
-  ArrowRight,
-  Heart,
-  Truck,
-  ShieldCheck,
-  Star,
-} from "lucide-react";
-
 const products = [
   {
-    name: "Классический намазлык",
-    category: "Намазлыки",
-    price: "—",
-    color: "Бежевый",
-    image:
-      "https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=700",
+    name: "Джойнамазы",
+    description: "Красивые коврики для намаза в разных цветах и дизайнах.",
+    number: "01",
   },
   {
-    name: "Элегантный намазлык",
-    category: "Намазлыки",
-    price: "—",
-    color: "Молочный",
-    image:
-      "https://images.unsplash.com/photo-1603866718457-e3b3e5b7b6c5?w=700",
+    name: "Тасбехи",
+    description: "Аксессуары для ежедневного зикра и поклонения.",
+    number: "02",
   },
   {
-    name: "Подарочный набор",
-    category: "Подарки",
-    price: "—",
-    color: "Премиум",
-    image:
-      "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=700",
+    name: "Подарочные наборы",
+    description: "Особенные подарки для близких и дорогих людей.",
+    number: "03",
   },
 ];
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#faf8f3] text-[#30291f]">
-
-      <div className="bg-[#b39569] py-2 text-center text-xs tracking-widest text-white">
-        ДОСТАВКА ПО ВСЕМУ ТАДЖИКИСТАНУ
-      </div>
-
-      <header className="sticky top-0 z-50 border-b border-[#e9e1d4] bg-[#faf8f3]/95">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5">
-
-          <button aria-label="Меню">
-            <Menu size={23} />
-          </button>
-
-          <a href="#" className="text-center">
-            <div className="font-serif text-2xl font-semibold tracking-[0.18em] text-[#a5824d]">
-              ORZU
-            </div>
-            <div className="text-[9px] tracking-[0.55em]">
-              STORY
-            </div>
+    <main className="min-h-screen bg-[#FAF8F3] text-[#30291F]">
+      <header className="border-b border-[#E8E0D3] px-5 py-5">
+        <div className="mx-auto flex max-w-6xl items-center justify-between">
+          <a href="#" className="text-xl font-semibold tracking-[0.2em]">
+            ORZU STORY
           </a>
-
-          <button aria-label="Корзина">
-            <ShoppingBag size={23} />
-          </button>
+          <a
+            href="#catalog"
+            className="border border-[#B39569] px-4 py-2 text-xs tracking-wider"
+          >
+            КАТАЛОГ
+          </a>
         </div>
       </header>
 
-      <section className="relative overflow-hidden px-6 py-16 md:py-28">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2">
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-24">
+        <div>
+          <p className="mb-5 text-xs tracking-[0.3em] text-[#A1845D]">
+            КРАСОТА • ТРАДИЦИИ • ЗАБОТА
+          </p>
 
-          <div>
-            <p className="mb-5 text-xs tracking-[0.3em] text-[#a5824d]">
-              КОЛЛЕКЦИЯ ORZU STORY
-            </p>
+          <h1 className="text-4xl font-light leading-tight md:text-6xl">
+            Особенные вещи
+            <br />
+            для особенных
+            <br />
+            моментов.
+          </h1>
 
-            <h1 className="font-serif text-5xl leading-tight md:text-7xl">
-              Красота
-              <br />
-              в каждой
-              <br />
-              <span className="italic text-[#b39569]">
-                детали.
-              </span>
-            </h1>
+          <p className="mt-6 max-w-md text-sm leading-7 text-[#776F63]">
+            ORZU STORY — пространство красивых и продуманных вещей
+            для поклонения, подарков и повседневной жизни.
+          </p>
 
-            <p className="mt-6 max-w-md text-sm leading-7 text-[#81796e]">
-              Откройте коллекцию исламских товаров,
-              созданных с заботой о комфорте,
-              красоте и духовном уюте.
-            </p>
+          <a
+            href="#catalog"
+            className="mt-8 inline-block bg-[#30291F] px-8 py-4 text-xs tracking-widest text-white"
+          >
+            ОТКРЫТЬ КАТАЛОГ
+          </a>
+        </div>
 
-            <a
-              href="#catalog"
-              className="mt-9 inline-flex items-center gap-4 bg-[#a5824d] px-8 py-4 text-xs tracking-widest text-white transition hover:bg-[#80633b]"
-            >
-              СМОТРЕТЬ КАТАЛОГ
-              <ArrowRight size={17} />
-            </a>
-          </div>
-
-          <div className="relative">
-            <img
-              src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=1000"
-              alt="Коллекция ORZU STORY"
-              className="h-[390px] w-full object-cover md:h-[530px]"
-            />
-            <div className="absolute bottom-5 right-5 bg-[#faf8f3] px-6 py-4">
-              <p className="font-serif text-lg text-[#a5824d]">
-                ORZU STORY
-              </p>
-              <p className="text-[10px] tracking-widest">
-                СТИЛЬ И ТРАДИЦИИ
-              </p>
-            </div>
-          </div>
-
+        <div className="border border-[#E8E0D3] bg-[#F1EDE5] p-3">
+          <img
+            src="/products/prayer-mats.jpg"
+            alt="Коллекция джойнамазов ORZU STORY"
+            className="h-[340px] w-full object-cover md:h-[460px]"
+          />
+          <p className="py-3 text-center text-xs tracking-widest text-[#89785F]">
+            КОЛЛЕКЦИЯ ORZU STORY
+          </p>
         </div>
       </section>
 
-      <section id="catalog" className="mx-auto max-w-7xl px-5 py-16">
-
-        <div className="mb-10 text-center">
-          <p className="text-xs tracking-[0.3em] text-[#a5824d]">
-            НАША КОЛЛЕКЦИЯ
+      <section id="catalog" className="bg-[#F1EDE5] px-5 py-16">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-center text-xs tracking-[0.3em] text-[#A1845D]">
+            НАША ПРОДУКЦИЯ
           </p>
-          <h2 className="mt-3 font-serif text-4xl">
-            Популярные товары
+
+          <h2 className="mt-4 text-center text-3xl font-light">
+            Каталог ORZU STORY
           </h2>
-          <p className="mt-3 text-sm text-[#81796e]">
-            Подборка товаров ORZU STORY
-          </p>
-        </div>
 
-        <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 md:grid-cols-3">
-          {products.map((product, index) => (
-            <article key={index} className="group">
-              <div className="relative overflow-hidden bg-[#eee8de]">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className="h-[340px] w-full object-cover transition duration-500 group-hover:scale-105"
-                />
-                <button
-                  aria-label="В избранное"
-                  className="absolute right-4 top-4 bg-white p-3"
-                >
-                  <Heart size={18} />
-                </button>
-              </div>
-
-              <p className="mt-5 text-xs tracking-widest text-[#a5824d]">
-                {product.category}
-              </p>
-
-              <h3 className="mt-2 font-serif text-xl">
-                {product.name}
-              </h3>
-
-              <p className="mt-2 text-sm text-[#81796e]">
-                {product.color}
-              </p>
-            </article>
-          ))}
-        </div>
-
-      </section>
-
-      <section className="border-y border-[#e9e1d4] bg-[#f1ede5] px-5 py-14">
-        <div className="mx-auto grid max-w-6xl gap-10 text-center md:grid-cols-3">
-
-          <div>
-            <Truck className="mx-auto mb-4 text-[#a5824d]" size={30} />
-            <h3 className="font-serif text-lg">Доставка</h3>
-            <p className="mt-2 text-sm text-[#81796e]">
-              По всему Таджикистану
-            </p>
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            {products.map((product) => (
+              <article
+                key={product.number}
+                className="border border-[#E2D8C8] bg-[#FAF8F3] p-7"
+              >
+                <p className="text-sm tracking-widest text-[#B39569]">
+                  {product.number}
+                </p>
+                <h3 className="mt-8 text-xl">{product.name}</h3>
+                <p className="mt-4 min-h-16 text-sm leading-6 text-[#776F63]">
+                  {product.description}
+                </p>
+                <p className="mt-6 border-t border-[#E8E0D3] pt-4 text-xs tracking-wider text-[#A1845D]">
+                  ИНФОРМАЦИЯ О ТОВАРАХ — ПО ЗАПРОСУ
+                </p>
+              </article>
+            ))}
           </div>
-
-          <div>
-            <ShieldCheck className="mx-auto mb-4 text-[#a5824d]" size={30} />
-            <h3 className="font-serif text-lg">Забота о качестве</h3>
-            <p className="mt-2 text-sm text-[#81796e]">
-              Внимание к каждому заказу
-            </p>
-          </div>
-
-          <div>
-            <Star className="mx-auto mb-4 text-[#a5824d]" size={30} />
-            <h3 className="font-serif text-lg">ORZU STORY</h3>
-            <p className="mt-2 text-sm text-[#81796e]">
-              Красота в каждой детали
-            </p>
-          </div>
-
         </div>
       </section>
 
-      <footer className="bg-[#30291f] px-5 py-12 text-center text-white">
-
-        <h2 className="font-serif text-3xl tracking-widest text-[#d4b98e]">
-          ORZU STORY
-        </h2>
-
-        <p className="mt-4 text-sm text-[#d5cabc]">
-          Исламские товары для вашей семьи
+      <section className="mx-auto max-w-6xl px-5 py-20 text-center">
+        <p className="text-xs tracking-[0.3em] text-[#A1845D]">
+          НАША ФИЛОСОФИЯ
         </p>
+        <h2 className="mt-5 text-3xl font-light">
+          Внимание к каждой детали
+        </h2>
+        <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#776F63]">
+          Мы стремимся выбирать красивые, практичные и особенные
+          вещи, которые приносят радость вам и вашим близким.
+        </p>
+      </section>
 
-        <div className="mt-8 border-t border-white/20 pt-6 text-xs text-[#bdb3a5]">
-          © 2026 ORZU STORY. Все права защищены.
-        </div>
+      <section id="contacts" className="bg-[#30291F] px-5 py-16 text-center text-white">
+        <p className="text-xs tracking-[0.3em] text-[#D1B98F]">
+          ORZU STORY
+        </p>
+        <h2 className="mt-5 text-3xl font-light">
+          Выберите то, что вам близко
+        </h2>
+        <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-[#D6CEC1]">
+          По вопросам наличия, стоимости и доставки свяжитесь с нами
+          через Instagram.
+        </p>
+        <p className="mt-8 text-sm tracking-widest text-[#D1B98F]">
+          ЗАКАЗЫ ЧЕРЕЗ INSTAGRAM DIRECT
+        </p>
+      </section>
 
+      <footer className="bg-[#241F19] px-5 py-5 text-center text-xs tracking-wider text-[#B9AD9B]">
+        © 2027 ORZU STORY. ВСЕ ПРАВА ЗАЩИЩЕНЫ.
       </footer>
-
     </main>
   );
 }
