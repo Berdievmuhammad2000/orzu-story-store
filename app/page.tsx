@@ -3,7 +3,7 @@ const products = [
   {
     number: "01",
     name: "Джойнамазы",
-    description: "Элегантные коврики для намаза в красивых цветах и узорах.",
+    description: "Элегантная коллекция ковриков для намаза с цветочными узорами.",
   },
   {
     number: "02",
@@ -15,6 +15,16 @@ const products = [
     name: "Подарочные наборы",
     description: "Особенные подарки для родных и близких.",
   },
+];
+
+const colors = [
+  { name: "Сиреневый", hex: "#A77BB5" },
+  { name: "Синий", hex: "#527DA5" },
+  { name: "Голубой", hex: "#A9D2E0" },
+  { name: "Розовый", hex: "#EBA6B5" },
+  { name: "Молочный", hex: "#F4EBDD" },
+  { name: "Бежевый", hex: "#D8C49D" },
+  { name: "Чёрный", hex: "#171717" },
 ];
 
 const benefits = [
@@ -118,8 +128,8 @@ export default function Home() {
         <div className="border border-[#E8E0D3] bg-[#F1EDE5] p-3">
           <img
             src="/products/prayer-mats.jpg"
-            alt="Оригинальная коллекция джойнамазов ORZU STORY"
-            className="h-[340px] w-full object-cover md:h-[460px]"
+            alt="Коллекция джойнамазов ORZU STORY"
+            className="h-auto max-h-[550px] w-full object-contain"
           />
           <p className="py-3 text-center text-xs tracking-widest text-[#89785F]">
             КОЛЛЕКЦИЯ ORZU STORY
@@ -135,6 +145,7 @@ export default function Home() {
           <h2 className="mt-4 text-center text-3xl font-light">
             Каталог ORZU STORY
           </h2>
+
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {products.map((product) => (
               <article key={product.number} className="border border-[#E2D8C8] bg-[#FAF8F3] p-7">
@@ -145,11 +156,98 @@ export default function Home() {
                 <p className="mt-4 min-h-16 text-sm leading-6 text-[#776F63]">
                   {product.description}
                 </p>
-                <p className="mt-6 border-t border-[#E8E0D3] pt-4 text-xs tracking-wider text-[#A1845D]">
-                  ИНФОРМАЦИЯ ПО ЗАПРОСУ
-                </p>
+                <a href="#joynamaz" className="mt-6 inline-block border-t border-[#E8E0D3] pt-4 text-xs tracking-wider text-[#A1845D]">
+                  СМОТРЕТЬ КОЛЛЕКЦИЮ →
+                </a>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="joynamaz" className="mx-auto max-w-6xl px-5 py-20">
+        <div className="text-center">
+          <p className="text-xs tracking-[0.3em] text-[#A1845D]">
+            ПЕРВАЯ КОЛЛЕКЦИЯ
+          </p>
+          <h2 className="mt-4 text-3xl font-light md:text-5xl">
+            JOYNAMAZ
+          </h2>
+          <p className="mt-3 text-sm tracking-widest text-[#A1845D]">
+            КОВРИКИ ДЛЯ НАМАЗА
+          </p>
+        </div>
+
+        <div className="mt-12 grid items-center gap-10 md:grid-cols-2">
+          <div className="border border-[#E8E0D3] bg-[#F1EDE5] p-3">
+            <img
+              src="/products/prayer-mats.jpg"
+              alt="Семь цветов коллекции JOYNAMAZ"
+              className="h-auto w-full object-contain"
+            />
+          </div>
+
+          <div>
+            <p className="text-xs tracking-[0.25em] text-[#A1845D]">
+              ORZU STORY COLLECTION
+            </p>
+            <h3 className="mt-5 text-3xl font-light leading-relaxed">
+              Красота в каждой детали
+            </h3>
+            <p className="mt-5 text-sm leading-8 text-[#776F63]">
+              Коллекция JOYNAMAZ объединяет изящные цветочные орнаменты,
+              нежные оттенки и декоративное оформление.
+              Выберите цвет, который вам по душе.
+            </p>
+
+            <div className="mt-8 border-y border-[#E8E0D3] py-6">
+              <div className="flex justify-between py-2 text-sm">
+                <span className="text-[#897F71]">Размер</span>
+                <span>70 × 110 см</span>
+              </div>
+              <div className="flex justify-between py-2 text-sm">
+                <span className="text-[#897F71]">Количество цветов</span>
+                <span>7 вариантов</span>
+              </div>
+              <div className="flex justify-between py-2 text-sm">
+                <span className="text-[#897F71]">Дизайн</span>
+                <span>Цветочный орнамент</span>
+              </div>
+              <div className="flex justify-between py-2 text-sm">
+                <span className="text-[#897F71]">Отделка</span>
+                <span>Декоративная бахрома</span>
+              </div>
+              <div className="flex justify-between py-2 text-sm">
+                <span className="text-[#897F71]">Материал</span>
+                <span>Уточняется</span>
+              </div>
+              <div className="flex justify-between py-2 text-sm">
+                <span className="text-[#897F71]">Цена</span>
+                <span>Уточняется</span>
+              </div>
+            </div>
+
+            <h4 className="mt-8 text-sm tracking-widest">
+              ДОСТУПНЫЕ ЦВЕТА
+            </h4>
+            <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3">
+              {colors.map((color) => (
+                <div key={color.name} className="flex items-center gap-2 text-sm">
+                  <span
+                    className="h-5 w-5 rounded-full border border-[#D8CEBF]"
+                    style={{ backgroundColor: color.hex }}
+                  />
+                  {color.name}
+                </div>
+              ))}
+            </div>
+
+            <a
+              href="#contacts"
+              className="mt-9 inline-block bg-[#30291F] px-8 py-4 text-xs tracking-widest text-white"
+            >
+              УЗНАТЬ О НАЛИЧИИ
+            </a>
           </div>
         </div>
       </section>
